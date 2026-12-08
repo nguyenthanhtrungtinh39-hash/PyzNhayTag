@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Pyz AutoSend</string>
+    <string name="a11y_desc">Dùng để tự gõ từng dòng trong file TXT vào ô nhập tin nhắn của app bạn chọn và bấm gửi. Chỉ chạy khi bạn bấm BẮT ĐẦU, dừng bất cứ lúc nào bằng nút DỪNG hoặc nút trong thông báo.</string>
+</resources>
