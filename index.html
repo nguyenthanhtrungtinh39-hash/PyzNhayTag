@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#080b1b">
+<title>For Khang — A Night to Remember</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=Great+Vibes&family=Manrope:wght@300;400;500;600&display=swap');
+:root{--gold:#e8cf91;--cream:#f5ead0;--night:#080b1b;--blue:#17213b}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:var(--night);color:var(--cream);font-family:Manrope, sans-serif;overflow-x:hidden}
+body{min-height:100svh;background:radial-gradient(ellipse at 50% 85%,#283454 0%,#111a31 35%,#080b1b 75%);position:relative}
+#sky{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.aurora{position:fixed;inset:-20%;z-index:0;pointer-events:none;filter:blur(55px);opacity:.27;background:conic-gradient(from 160deg at 50% 50%,transparent,#365d76 15%,transparent 32%,#79618a 48%,transparent 66%,#466c75 82%,transparent);animation:aurora 22s ease-in-out infinite alternate}
+@keyframes aurora{to{transform:rotate(22deg) scale(1.15);opacity:.38}}
+.moon{position:fixed;top:9%;right:13%;width:clamp(72px,13vw,150px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 32%,#fff9e7,#e7d7b5 48%,#9d9a9d 75%,#4e5b70);box-shadow:0 0 45px #e7d7b544,0 0 120px #b4c5d733;opacity:.85;z-index:1}
+.moon:after{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 70% 65%,#777d8c55 0 8%,transparent 9%),radial-gradient(circle at 35% 70%,#85879655 0 5%,transparent 6%)}
+.wrap{position:relative;z-index:2;min-height:100svh;display:grid;place-items:center;padding:34px 18px}
+.card{width:min(680px,100%);text-align:center;position:relative;padding:clamp(34px,7vw,66px) clamp(20px,6vw,58px);border:1px solid #d9c18b55;background:linear-gradient(145deg,#101a2bc9,#0a1020d9 60%,#161a2bd9);box-shadow:0 25px 100px #0009,inset 0 0 65px #c7b27a0a;backdrop-filter:blur(15px);overflow:hidden}
+.card:before,.card:after{content:"";position:absolute;width:90px;height:90px;border-color:#d9c18b88;border-style:solid;pointer-events:none}
+.card:before{top:13px;left:13px;border-width:1px 0 0 1px}.card:after{bottom:13px;right:13px;border-width:0 1px 1px 0}
+.kicker{font-size:10px;letter-spacing:.42em;text-transform:uppercase;color:#c9b987;margin-bottom:22px}
+.rule{height:1px;width:76px;margin:22px auto;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+h1{font-family:'Great Vibes',cursive;font-weight:400;font-size:clamp(76px,17vw,142px);line-height:1;margin:4px 0 4px;color:var(--gold);text-shadow:0 0 18px #e8cf9140,0 8px 35px #000;letter-spacing:.01em}
+.subtitle{font-family:'Cormorant Garamond',serif;font-size:clamp(21px,4vw,29px);font-weight:300;letter-spacing:.13em;color:#f1e7d2}
+.message{font-family:'Cormorant Garamond',serif;font-size:clamp(18px,3.8vw,23px);line-height:1.65;color:#d6d0c4;max-width:470px;margin:24px auto 0}
+.date{font-size:10px;letter-spacing:.32em;color:#aeb6c7;margin-top:25px;text-transform:uppercase}
+button{border:1px solid #d8c18b99;background:linear-gradient(135deg,#d8c18b22,#d8c18b08);color:#f1dfb5;padding:14px 25px;margin:25px 7px 0;font:500 10px Manrope,sans-serif;letter-spacing:.2em;text-transform:uppercase;cursor:pointer;transition:.35s}
+button:hover{background:#d8c18b22;box-shadow:0 0 28px #d8c18b33;transform:translateY(-2px)}
+#secret{max-height:0;opacity:0;overflow:hidden;transition:max-height 1s ease,opacity 1s ease}
+#secret.show{max-height:180px;opacity:1}
+#secret p{font:italic 22px 'Cormorant Garamond',serif;color:var(--gold);line-height:1.5;margin:20px auto 0}
+.enter{position:fixed;inset:0;z-index:10;background:radial-gradient(ellipse at center,#202b48,#080b1b 70%);display:grid;place-items:center;text-align:center;transition:opacity 1.3s,visibility 1.3s}
+.enter.hide{opacity:0;visibility:hidden}
+.enter-inner{padding:30px}.enter .small{font-size:10px;letter-spacing:.45em;color:#c9b987;text-transform:uppercase}
+.enter h2{font:400 clamp(42px,10vw,72px) 'Cormorant Garamond',serif;letter-spacing:.08em;margin:18px 0;color:#f0e4c8}
+.enter button{margin-top:12px}
+footer{position:relative;z-index:2;text-align:center;padding:0 15px 25px;color:#78849b;font-size:9px;letter-spacing:.22em}
+@media(max-width:480px){.moon{top:5%;right:8%;opacity:.65}.card{padding-top:48px;padding-bottom:48px}.message{line-height:1.55}}
+</style>
+</head>
+<body>
+<canvas id="sky"></canvas><div class="aurora"></div><div class="moon"></div>
+<div class="enter" id="intro"><div class="enter-inner"><div class="small">A little universe, made for you</div><h2>One special night</h2><div class="rule"></div><button id="enterBtn">Enter the dream ✦</button></div></div>
+<main class="wrap"><section class="card">
+<div class="kicker">✦ A wish written in the stars ✦</div>
+<div class="subtitle">Happy Birthday</div>
+<h1>Khang</h1>
+<div class="rule"></div>
+<p class="message">Mong tuổi mới của Khang sẽ dịu dàng như ánh trăng, rực rỡ như những vì sao và đầy ắp những điều đẹp đẽ mà đôi khi chẳng cần gọi tên.</p>
+<div class="date">Tonight · The universe celebrates you</div>
+<button id="wishBtn">Open a little secret</button>
+<div id="secret"><p>“Keep shining, Khang.<br>Your brightest chapters are still ahead.”</p></div>
+<button id="musicBtn">♫ Play the night</button>
+</section></main>
+<footer>MADE OF STARDUST · FOR KHANG</footer>
+<script>
+const canvas=document.getElementById('sky'),ctx=canvas.getContext('2d');let w,h,stars=[];
+function resize(){w=canvas.width=innerWidth*devicePixelRatio;h=canvas.height=innerHeight*devicePixelRatio;canvas.style.width=innerWidth+'px';canvas.style.height=innerHeight+'px';stars=Array.from({length:Math.min(180,Math.floor(innerWidth/4))},()=>({x:Math.random()*w,y:Math.random()*h,r:Math.random()*1.5+.25,a:Math.random(),s:Math.random()*.012+.003, p:Math.random()*6.28}))}
+function draw(){ctx.clearRect(0,0,w,h);for(const s of stars){s.p+=s.s;const a=.25+(.75*(Math.sin(s.p)+1)/2);ctx.globalAlpha=a;ctx.fillStyle='#f8e9c6';ctx.beginPath();ctx.arc(s.x,s.y,s.r*devicePixelRatio,0,Math.PI*2);ctx.fill()}ctx.globalAlpha=1;requestAnimationFrame(draw)}addEventListener('resize',resize);resize();draw();
+document.getElementById('enterBtn').onclick=()=>{document.getElementById('intro').classList.add('hide');};
+document.getElementById('wishBtn').onclick=()=>{document.getElementById('secret').classList.toggle('show');};
+let audio=null,playing=false,notes=[261.63,329.63,392,523.25,392,329.63,293.66,349.23,440,587.33,440,349.23],timer;
+function playNote(freq,when,duration){const o=audio.createOscillator(),g=audio.createGain(),filter=audio.createBiquadFilter();o.type='sine';o.frequency.value=freq;filter.type='lowpass';filter.frequency.value=1400;g.gain.setValueAtTime(.0001,when);g.gain.exponentialRampToValueAtTime(.055,when+.08);g.gain.exponentialRampToValueAtTime(.0001,when+duration);o.connect(filter);filter.connect(g);g.connect(audio.destination);o.start(when);o.stop(when+duration+.03)}
+function melody(){if(!playing)return;let t=audio.currentTime+.05;notes.forEach((n,i)=>playNote(n,t+i*.48,1.1));timer=setTimeout(melody,notes.length*480)}
+document.getElementById('musicBtn').onclick=async()=>{if(!audio)audio=new(window.AudioContext||window.webkitAudioContext)();if(audio.state==='suspended')await audio.resume();playing=!playing;document.getElementById('musicBtn').textContent=playing?'♫ Pause the night':'♫ Play the night';if(playing)melody();else clearTimeout(timer)};
+</script>
+</body></html>
