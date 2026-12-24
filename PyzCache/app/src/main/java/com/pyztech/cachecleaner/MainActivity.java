@@ -115,7 +115,7 @@ public class MainActivity extends Activity {
 
     private void runNow() {
         WorkManager.getInstance(this).enqueue(
-                androidx.work.OneTimeWorkRequestBuilder<CleanWorker>().build());
+                new androidx.work.OneTimeWorkRequest.Builder(CleanWorker.class).build());
         showStatus("Đã xếp hàng dọn cache. Chờ tác vụ chạy để xem kết quả.");
     }
 
